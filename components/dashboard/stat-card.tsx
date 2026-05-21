@@ -35,35 +35,35 @@ export function StatCard({
   const colors = accents[accent];
 
   const content = (
-    <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm transition-all hover:border-gray-300 hover:shadow-md">
-      <div className={cn("h-1 bg-gradient-to-r", colors.bar)} />
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-3">
+    <div className="dash-density-card overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-sm transition-all hover:border-gray-300 hover:shadow-md">
+      <div className={cn("h-0.5 bg-gradient-to-r", colors.bar)} />
+      <div className="p-3.5">
+        <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7280]">
               {title}
             </p>
-            <p className="mt-2 font-display text-2xl font-bold text-[#111827] sm:text-3xl">
+            <p className="mt-1 font-display text-lg font-bold text-[#111827] sm:text-xl">
               {value}
             </p>
             {subtitle && (
-              <p className="mt-1 text-xs text-[#6B7280]">{subtitle}</p>
+              <p className="mt-0.5 text-[10px] text-[#6B7280]">{subtitle}</p>
             )}
           </div>
-          <div className="flex flex-col items-end gap-2">
+          <div className="flex flex-col items-end gap-1.5">
             <div
               className={cn(
-                "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm",
+                "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white shadow-sm",
                 colors.bar
               )}
             >
-              <Icon className="h-5 w-5" />
+              <Icon className="h-4 w-4" />
             </div>
             {sparkline && <Sparkline data={sparkline} color={colors.spark} />}
           </div>
         </div>
         {trend !== undefined && (
-          <div className="mt-3 flex items-center gap-1.5 text-sm">
+          <div className="mt-2 flex items-center gap-1 text-xs">
             {positive ? (
               <TrendingUp className="h-4 w-4 text-emerald-600" />
             ) : (

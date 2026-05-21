@@ -19,7 +19,7 @@ export function DashboardShell({ title, subtitle, children }: DashboardShellProp
 
   return (
     <div
-      className="relative min-h-dvh overflow-hidden bg-[#f1f5f9] [--dashboard-topbar-height:3.5rem] sm:[--dashboard-topbar-height:4rem]"
+      className="dashboard-app relative min-h-dvh overflow-hidden bg-[#f1f5f9]"
       style={dashboardLayoutVars(collapsed)}
     >
       <DashboardSidebar
@@ -47,7 +47,7 @@ export function DashboardShell({ title, subtitle, children }: DashboardShellProp
           "lg:left-[var(--dashboard-sidebar-width)]"
         )}
       >
-        <div className="mx-auto w-full max-w-[1600px] min-w-0 p-4 sm:p-6 lg:p-8">
+        <div className="mx-auto w-full max-w-[1680px] min-w-0 p-3 sm:p-4 lg:p-5 [&_.space-y-6]:space-y-4 [&_.gap-6]:gap-4 [&_.p-6]:p-4 [&_.p-5]:p-3.5 [&_.text-3xl]:text-xl [&_.text-2xl]:text-lg [&_.rounded-2xl]:rounded-xl [&_.min-h-11]:min-h-9 [&_.h-11]:h-9 [&_.h-12]:h-10">
           {children}
         </div>
       </main>

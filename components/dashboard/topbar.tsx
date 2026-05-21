@@ -77,7 +77,7 @@ export function DashboardTopbar({
         "lg:left-[var(--dashboard-sidebar-width)]"
       )}
     >
-      <div className="flex h-full items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="flex h-full items-center gap-2 px-3 sm:gap-3 sm:px-4 lg:px-5">
         <Button
           variant="ghost"
           size="icon"
@@ -105,11 +105,11 @@ export function DashboardTopbar({
         )}
 
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-lg font-bold text-[#111827] sm:text-xl">
+          <h1 className="dash-page-title truncate font-display font-bold text-[#111827]">
             {title}
           </h1>
           {subtitle && (
-            <p className="hidden truncate text-sm text-[#6B7280] sm:block">{subtitle}</p>
+            <p className="hidden truncate text-xs text-[#6B7280] sm:block">{subtitle}</p>
           )}
         </div>
 
@@ -117,7 +117,7 @@ export function DashboardTopbar({
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
           <Input
             placeholder="Rechercher inscription, apprenant..."
-            className="h-10 rounded-xl border-gray-200 bg-[#F9FAFB] pl-10"
+            className="h-9 rounded-lg border-gray-200 bg-[#F9FAFB] pl-9 text-xs"
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
@@ -177,9 +177,9 @@ export function DashboardTopbar({
               setProfileOpen((o) => !o);
               setNotifOpen(false);
             }}
-            className="flex shrink-0 items-center gap-2 rounded-xl border border-gray-200 bg-[#F9FAFB] px-2 py-1.5 transition-colors hover:bg-gray-100 sm:px-3"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-[#F9FAFB] px-2 py-1 transition-colors hover:bg-gray-100 sm:px-2.5"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#1E3A5F] to-[#F97316] text-xs font-bold text-white">
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-[#1E3A5F] to-[#F97316] text-[10px] font-bold text-white">
               {user?.initials ?? "?"}
             </div>
             <div className="hidden sm:block text-left">

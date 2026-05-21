@@ -26,7 +26,7 @@ export const dashboardTableClass =
   "w-max min-w-full table-auto border-separate border-spacing-0";
 
 /** Colonne formation : largeur fixe, une ligne + troncature */
-export const formationColumnClass = "w-[280px] max-w-[280px] align-top";
+export const formationColumnClass = "w-[220px] max-w-[220px] align-top";
 
 /** Nom de formation : 1 ligne, texte coupé avec … si trop long */
 export const formationNameCellClass =
@@ -55,10 +55,10 @@ const alignClass: Record<CellAlign, string> = {
 };
 
 const thBase =
-  "whitespace-nowrap px-4 py-3 align-middle sm:px-5";
+  "whitespace-nowrap px-3 py-2 align-middle text-[10px] sm:px-3.5";
 
 const tdBase =
-  "break-words px-4 py-3.5 align-top text-sm leading-snug text-[#111827] sm:px-5";
+  "break-words px-3 py-2 align-top text-xs leading-snug text-[#111827] sm:px-3.5";
 
 export function Th({
   children,

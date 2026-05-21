@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DashboardProviders } from "@/components/dashboard/providers";
 import { brandIcons } from "@/lib/brand-icons";
+import "./dashboard.css";
 
 export const metadata: Metadata = {
   title: "Administration | CMC Formation ERP",

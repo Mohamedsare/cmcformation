@@ -13,12 +13,12 @@ export function SimpleBarChart({ data, title, formatValue }: BarChartProps) {
   const fmt = formatValue ?? ((n: number) => String(n));
 
   return (
-    <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm">
-      <h3 className="font-display font-bold text-[#111827]">{title}</h3>
-      <div className="mt-6 flex items-end justify-between gap-2 sm:gap-4">
+    <div className="dash-density-card rounded-xl border border-gray-200/80 bg-white p-3.5 shadow-sm">
+      <h3 className="text-sm font-display font-bold text-[#111827]">{title}</h3>
+      <div className="mt-4 flex items-end justify-between gap-1.5 sm:gap-2">
         {data.map((item) => (
-          <div key={item.label} className="flex flex-1 flex-col items-center gap-2">
-            <div className="flex h-32 w-full items-end justify-center sm:h-40">
+          <div key={item.label} className="flex flex-1 flex-col items-center gap-1.5">
+            <div className="flex h-24 w-full items-end justify-center sm:h-28">
               <div
                 className="w-full max-w-[48px] rounded-t-lg bg-gradient-to-t from-[#1E3A5F] to-[#3b6ea8] transition-all hover:from-[#F97316] hover:to-[#fb923c]"
                 style={{ height: `${(item.value / max) * 100}%`, minHeight: item.value > 0 ? "8px" : 0 }}
@@ -45,9 +45,9 @@ export function DomainChart({
   const max = Math.max(...data.map((d) => d.count), 1);
 
   return (
-    <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm">
-      <h3 className="font-display font-bold text-[#111827]">{title}</h3>
-      <div className="mt-5 space-y-3">
+    <div className="dash-density-card rounded-xl border border-gray-200/80 bg-white p-3.5 shadow-sm">
+      <h3 className="text-sm font-display font-bold text-[#111827]">{title}</h3>
+      <div className="mt-3 space-y-2">
         {data.map((item) => (
           <div key={item.domain}>
             <div className="mb-1 flex justify-between text-sm">
@@ -132,8 +132,8 @@ export function CityDistributionChart({
   title: string;
 }) {
   return (
-    <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm">
-      <h3 className="font-display font-bold text-[#111827]">{title}</h3>
+    <div className="dash-density-card rounded-xl border border-gray-200/80 bg-white p-3.5 shadow-sm">
+      <h3 className="text-sm font-display font-bold text-[#111827]">{title}</h3>
       <p className="text-xs text-[#6B7280]">Origine géographique des demandes</p>
       <div className="mt-4 space-y-3">
         {data.map((item) => (

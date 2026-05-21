@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Densité compacte — pages dashboard uniquement (via .dashboard-app) */
+.dashboard-app {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-app {
+    --dashboard-topbar-height: var(--dashboard-topbar-height-lg, 52px);
+  }
+}
+
+.dashboard-app .dash-density-card {
+  border-radius: 0.75rem;
+}
+
+.dashboard-app input:not([type="checkbox"]):not([type="radio"]),
+.dashboard-app select,
+.dashboard-app textarea {
+  min-height: 2.25rem;
+  height: 2.25rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  font-size: 0.8125rem;
+  border-radius: 0.5rem;
+}
+
+.dashboard-app button:not([class*="h-"]):not([class*="min-h-"]) {
+  min-height: 2.25rem;
+  font-size: 0.8125rem;
+}
+
+.dashboard-app table {
+  font-size: 0.8125rem;
+}
+
+.dashboard-app .dash-page-title {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 640px) {
+  .dashboard-app .dash-page-title {
+    font-size: 1.0625rem;
+  }
+}
