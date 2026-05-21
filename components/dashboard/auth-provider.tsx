@@ -10,12 +10,14 @@ import {
 } from "react";
 import type { PermissionId } from "@/lib/auth/permissions";
 import {
-  authenticate,
   clearSession,
   getSession,
   getUserPermissions,
   resolveUserFromSession,
+  setRememberedEmail,
   setSession,
+  tryLogin,
+  type LoginAttemptResult,
 } from "@/lib/auth/session";
 import type { AuthUser } from "@/lib/auth/types";
 
@@ -24,7 +26,11 @@ interface AuthContextValue {
   permissions: PermissionId[];
   ready: boolean;
   isAdmin: boolean;
-  login: (email: string, password: string) => boolean;
+  login: (
+    email: string,
+    password: string,
+    remember?: boolean
+  ) => LoginAttemptResult;
   logout: () => void;
   hasPermission: (permission: PermissionId) => boolean;
   hasAnyPermission: (permissions: PermissionId[]) => boolean;
@@ -51,17 +57,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [syncFromStorage]);
 
   const login = useCallback(
-    (email: string, password: string) => {
-      const authUser = authenticate(email, password);
-      if (!authUser) return false;
+    (email: string, password: string, remember = true): LoginAttemptResult => {
+      const result = tryLogin(email, password);
+      if (!result.ok) return result;
+      setRememberedEmail(email, remember);
       setSession({
-        userId: authUser.id,
-        role: authUser.role,
+        userId: result.user.id,
+        role: result.user.role,
         loggedAt: new Date().toISOString(),
       });
-      setUser(authUser);
-      setPermissions(getUserPermissions(authUser));
-      return true;
+      setUser(result.user);
+      setPermissions(getUserPermissions(result.user));
+      return result;
     },
     []
   );

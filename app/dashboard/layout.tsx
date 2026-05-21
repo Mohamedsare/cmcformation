@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DashboardProviders } from "@/components/dashboard/providers";
+import { brandIcons } from "@/lib/brand-icons";
 
 export const metadata: Metadata = {
   title: "Administration | CMC Formation ERP",
   description: "Tableau de bord d'administration CMC Formation Koudougou",
   robots: { index: false, follow: false },
+  icons: brandIcons,
 };
 
 export default function DashboardRootLayout({

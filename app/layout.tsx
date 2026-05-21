@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { defaultMetadata, siteConfig } from "@/data/site";
+import { brandIconPaths, brandIcons } from "@/lib/brand-icons";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -27,22 +28,24 @@ export const metadata: Metadata = {
   title: defaultMetadata.title,
   description: defaultMetadata.description,
   keywords: defaultMetadata.keywords,
-  icons: {
-    icon: siteConfig.logo,
-    apple: siteConfig.logo,
-  },
+  icons: brandIcons,
+  applicationName: siteConfig.name,
   openGraph: {
     type: "website",
     locale: "fr_BF",
     siteName: siteConfig.name,
     title: defaultMetadata.title,
     description: defaultMetadata.description,
-    images: [{ url: siteConfig.heroImage, alt: siteConfig.name }],
+    images: [
+      { url: siteConfig.heroImage, alt: siteConfig.name, width: 1200, height: 630 },
+      { url: brandIconPaths.favicon192, alt: `Logo ${siteConfig.name}`, width: 192, height: 192 },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultMetadata.title,
     description: defaultMetadata.description,
+    images: [siteConfig.heroImage, brandIconPaths.favicon192],
   },
   robots: {
     index: true,
