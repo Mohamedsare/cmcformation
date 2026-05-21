@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CMC Formation Koudougou
 
-## Getting Started
+Site vitrine et tableau de bord pour le centre de formation **CMC Formation** (Koudougou, Burkina Faso).
 
-First, run the development server:
+- **Stack** : Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/ui
+- **Site public** : formations, inscription, contact, FAQ, galerie
+- **Dashboard** : inscriptions, apprenants, certificats, paiements, messages, rôles, site public (stats)
+
+## Développement local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Connexion dashboard : [http://localhost:3000/dashboard/connexion](http://localhost:3000/dashboard/connexion)  
+Compte admin démo : `admin@cmcformation.bf` / `admin2026`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Déploiement Vercel
 
-## Learn More
+Guide détaillé : **[DEPLOY-VERCEL.md](./DEPLOY-VERCEL.md)**
 
-To learn more about Next.js, take a look at the following resources:
+Résumé : importer le repo sur Vercel, définir `NEXT_PUBLIC_SITE_URL` en production, déployer. Les images doivent être dans `public/images/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation client
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [GUIDE-FONCTIONNALITES.md](./GUIDE-FONCTIONNALITES.md) — présentation des fonctionnalités (client)
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Commande | Description |
+|----------|-------------|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build production (identique à Vercel) |
+| `npm run start` | Serveur après build |
+| `npm run lint` | ESLint |
